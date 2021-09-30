@@ -1,0 +1,16 @@
+import("//build/ohos.gni")
+group("ai_integration") {
+    deps = [":test_script"]
+}
+
+
+action("test_script") {
+        script = "//third_party/ai_framework_integration/build_thirdparty.py"
+        outputs = ["$root_out_dir/log_dc.txt"]
+        exec_path = rebase_path("./build")
+        command = "rm * .* -rf && cmake -DCMAKE_TOOLCHAIN_FILE=../toolchains/open_harmony.toolchain.cmake .. && make -j"
+        args = [
+            "--path=$exec_path",
+            "--command=${command}"
+        ]
+}
